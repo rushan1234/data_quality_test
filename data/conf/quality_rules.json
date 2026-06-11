@@ -1,0 +1,44 @@
+{
+  "_description": "数据质量规则配置，定义每个表的校验规则",
+  "rules": [
+    {
+      "table": "example_ads_table",
+      "database": "analytics",
+      "checks": [
+        {
+          "dimension": "completeness",
+          "rule": "null_check",
+          "column": "user_id",
+          "tolerance": 0.0
+        },
+        {
+          "dimension": "completeness",
+          "rule": "row_count",
+          "min_count": 1000
+        },
+        {
+          "dimension": "uniqueness",
+          "rule": "primary_key",
+          "column": "id"
+        },
+        {
+          "dimension": "timeliness",
+          "rule": "data_freshness",
+          "max_delay_hours": 4
+        },
+        {
+          "dimension": "accuracy",
+          "rule": "value_range",
+          "column": "ctr",
+          "min_value": 0,
+          "max_value": 1
+        },
+        {
+          "dimension": "compliance",
+          "rule": "pii_masking",
+          "columns": ["phone", "email"]
+        }
+      ]
+    }
+  ]
+}

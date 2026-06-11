@@ -1,0 +1,7 @@
+{
+  "_description": "SLA 配置，定义各表的数据延迟要求",
+  "tables": {
+    "example_ads_table": {"max_delay_hours": 4, "expected_partition_format": "dt=%Y-%m-%d", "alert_on_miss": true},
+    "example_dim_table": {"max_delay_hours": 8, "expected_partition_format": "dt=%Y-%m-%d", "alert_on_miss": false}
+  }
+}
